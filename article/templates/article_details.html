@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ article.title }}</title>
+  <link rel="stylesheet" href="{% static 'css/article_details.css' %}">
+</head>
+<body >
+  
+  <h1>{{ article.title }}</h1>
+  <p><strong>{{ article.tenant_name }}</strong> | {{ article.created_at|date:"M d, Y" }}</p>
+
+  {% if article.cover_photo %}
+  <div class="cover_photo">
+    <img src="{{ article.cover_photo.url }}" alt="{{ article.title }}" >
+        
+        </div>
+  {% endif %}
+
+  <div style="max-width:800px; font-size:25px; line-height:1.6; color:#fff">
+    {{ article.content|safe }}
+  </div>
+
+  <a href="{% url 'home_article' %}" style="color:#1e90ff; display:block; margin-top:20px;">← Back to Articles</a>
+
+</body>
+</html>

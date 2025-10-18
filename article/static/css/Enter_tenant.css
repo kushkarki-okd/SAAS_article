@@ -1,0 +1,88 @@
+body {
+    background-image: url("../img/background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+label{
+    color: white;
+}
+.tenant-form {
+    background-color:rgba(41, 41, 41, 0.6);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 350px;
+}
+.tenant-form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+}
+.tenant-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.tenant-form input {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #020202;
+    border-radius: 5px;
+    color: white;
+}
+.tenant-form button {
+    width: 100%;
+    padding: 10px;
+    background-color: #d728ab;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.tenant-form button:hover {
+    background-color: #45a049;
+}
+
+.input-container input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid white; /* line at bottom */
+    padding: 10px 5px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.input-container input::placeholder {
+    color: #aaa;
+    transition: all 0.3s;
+}
+
+/* Line color on focus */
+.input-container input:focus {
+    border-bottom-color:white;
+}
+
+/* Placeholder hover effect */
+.input-container input:hover::placeholder {
+    color: #fff;
+    opacity: 0.7;
+    transform: translateY(-2px);
+}
+
+.next a{
+    color: white;
+    }

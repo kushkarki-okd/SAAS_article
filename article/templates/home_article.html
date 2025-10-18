@@ -1,0 +1,68 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Global Articles</title>
+  <link rel="stylesheet" href="{% static 'css/home_article.css' %}">
+  <style>
+
+  </style>
+</head>
+<body>
+  <div class="background-wrapper">
+    <div class="header">
+      <div class="back">
+      <a href="{% url 'news_list' %}">←MY NEWS</a>
+    </div>
+      <div class="button">
+        <button><a  href="{% url 'create' %}">CREATE</a></button>
+        <button><a href="{% url 'enter' %}">ENTER</a> </button>
+       
+       </div>
+    </div>
+    <br>
+  <h1>Global Articles</h1>
+
+    <div class="articles-container">
+  <!-- Loop articles -->
+  {% for article in articles %}
+  <div class="article-card" >
+    <a href="{% url 'article_detail' article.id %}" style="text-decoration: none; color: inherit;">
+    
+    <!-- Tenant info -->
+    <div class="tenant-info">
+      {% if article.tenant_profile_picture %}
+        <img src="{{ article.tenant_profile_picture.url }}" alt="{{ article.tenant_name }}">
+      {% endif %}
+      <div>
+        <h3>{{ article.tenant_name }}</h3>
+        <p class="date">{{ article.created_at|date:"M d, Y" }}</p>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+      {{ article.summary }}
+    </div>
+
+    <!-- Cover + Title -->
+    {% if article.cover_photo %}
+      <img src="{{ article.cover_photo.url }}" alt="{{ article.title }}" class="cover-photo">
+    {% endif %}
+    <div class="article-title">{{ article.title }}</div>
+
+   <div class="feedback">
+    <a href="{% url 'feedback' article.pk %}">feedback</a>
+</div>
+  </div>
+  {% empty %}
+    <p>No articles published yet.</p>
+  {% endfor %}
+</div>
+
+  <!-- Feedback Modal -->
+ 
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ article.title }} - Feedback</title>
+ <link rel="stylesheet" href="{% static 'css/feedback.css' %}">
+
+</head>
+<body>
+    <div class="header">
+        <a href="{% url 'home_article' %}"> ..back..</a>
+    </div>
+  <div class="comment-section">
+    <!-- Article Header -->
+    <div class="article-header">
+      {% if article.tenant_profile_picture %}
+        <img src="{{ article.tenant_profile_picture.url }}" alt="{{ article.tenant_name }}">
+      {% else %}
+        <img src="https://via.placeholder.com/50" alt="Default">
+      {% endif %}
+      <div class="detail">
+        <h3>{{ article.tenant_name }}</h3>
+        <p>{{ article.title }}</p>
+      </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="comments">
+      {% for fb in feedbacks %}
+        <div class="comment">
+        
+          <div class="comment-content">
+            <h4>{{ fb.name }}</h4>
+            <p>{{ fb.comment }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <p>No feedback yet. Be the first!</p>
+      {% endfor %}
+    </div>
+
+    <!-- Comment Input -->
+    <form method="POST" class="comment-input">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Your name" required>
+      <textarea name="comment" placeholder="Write a comment..." required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>

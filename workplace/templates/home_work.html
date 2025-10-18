@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/home_work.css' %}">
+ 
+</head>
+<body>
+  <div class="header">
+    <span class="menu-icon" id="menuToggle">&#9776;</span>
+    <a href="{% url 'home_article' %}"><h2> <strong>{{ tenant.Name }}</strong></h2></a>
+  </div>
+
+  <div class="sidebar" id="sidebar">
+   
+    <div class="profile-section">
+      <div class="profile-picture" id="profile-trigger">
+        {% if tenant.profile_picture %}
+          <img src="{{ tenant.profile_picture.url }}" alt="Profile Picture">
+        {% else %}
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/camera.png" alt="Default Icon">
+        {% endif %}
+        <input type="file" id="profile-upload" accept="image/*" style="display:none;">
+      </div>
+    </div>
+    
+      
+      <div class="profile-info">
+        <p><strong>Name:</strong> {{ tenant.Name }}</p>
+        <p><strong>Subdomain:</strong>{{ tenant.domains.first.domain }}</p>
+        <p><strong>Email:</strong>{{ tenant.Email }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content" id="mainContent">
+    <br>
+    <h2>My Articles</h2>
+    <br>
+    <div class="articles-grid">
+      {% for article in saved_articles %}
+      
+          <div class="article-card">
+            <div class="menu">
+              <button class="menu-btn">⋮</button>
+              <div class="menu-content">
+                <form method="post" action="{% url 'article_delete' article.pk %}" onsubmit="return confirm('Delete this article?');">
+                  {% csrf_token %}
+                  <button type="submit" class="delete-btn">Delete</button>
+                </form>
+              </div>
+            </div>
+             <a href="{% url 'article_update' article.pk %}">
+            {% if article.cover_photo %}
+              <img src="{{ article.cover_photo.url }}" alt="{{ article.title }}">
+            {% endif %}
+            <h3>{{ article.title }}</h3>
+          </div>
+        </a>
+      {% empty %}
+        <p>No saved articles</p>
+      {% endfor %}
+    
+    
+      <!-- Plus card -->
+      <a href="{% url 'article_create' %}">
+        <div class="plus-card">+</div>
+      </a>
+    </div>
+  
+   
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+
+    // Toggle sidebar
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sidebar.classList.toggle('active');
+      mainContent.classList.toggle('shifted');
+    });
+
+    // Close sidebar when clicking outside
+    document.addEventListener('click', (e) => {
+      const clickedInsideSidebar = sidebar.contains(e.target);
+      const clickedMenuIcon = menuToggle.contains(e.target);
+      if (!clickedInsideSidebar && !clickedMenuIcon) {
+        sidebar.classList.remove('active');
+        mainContent.classList.remove('shifted');
+      }
+    });
+  </script>
+    <script>
+      const uploadInput = document.getElementById("profile-upload");
+      const previewImg = document.getElementById("profile-preview");
+      const trigger = document.getElementById("profile-trigger");
+    
+      // Click on the circle opens file picker
+      trigger.addEventListener("click", () => {
+        uploadInput.click();
+      });
+    
+      // When a file is selected, update preview immediately
+      uploadInput.addEventListener("change", function(){
+        const file = this.files[0];
+        if(file){
+          const reader = new FileReader();
+          reader.onload = function(e){
+            previewImg.src = e.target.result;
+          }
+          reader.readAsDataURL(file);
+        }
+      });
+    </script>
+    <script>
+      document.querySelectorAll(".menu-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const menu = this.closest(".menu");
+          document.querySelectorAll(".menu").forEach(m => m.classList.remove("show"));
+          menu.classList.toggle("show");
+        });
+      });
+      
+      window.addEventListener("click", function () {
+        document.querySelectorAll(".menu").forEach(m => m.classList.remove("show"));
+      });
+      </script>
+  
+</body>
+</html>

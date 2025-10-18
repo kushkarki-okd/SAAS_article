@@ -1,0 +1,118 @@
+    body {
+       font-family: Arial, sans-serif;
+       background-image: url("../img/background.jpg");
+       background-position: center;
+       background-repeat: no-repeat;
+       background-size: cover;
+       display: flex;
+       justify-content: center;
+       height: 100%;
+       width: 100%;
+    }
+    .comment-section {
+      width: 569px;
+      height: 603px;
+      background: #2e2e31;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      max-height: 600px;
+      overflow: hidden;
+    }
+    /* Article header */
+    .article-header {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    .article-header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .comments {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .comment {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+    .comment img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .comment-content {
+      background:#2e2e31;
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 80%;
+    }
+    .comment-content h4 {
+      margin: 0;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .comment-content p {
+      margin: 5px 0 0;
+      background-color: #272727;
+      color: #fff;
+      font-size: 14px;
+    }
+    .comment-input {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+      background: #fafafa;
+    }
+    .comment-input input, .comment-input textarea {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    .comment-input button {
+      background: #1877f2;
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .comment-input button:hover {
+      background: #0f5bd4;
+    }
+.detail h3 {
+    color: #fff;
+    display: block;
+    font-size: 1.17em;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+}
+.detail p{
+    color: #fff;
+}
+.header{
+    margin-top: 0%;
+    width: 10%;
+    padding: 10px;
+}
+.header a{
+  color: white;
+  margin-right: 10px;
+}

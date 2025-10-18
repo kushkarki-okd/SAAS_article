@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latest News</title>
+    <link rel="stylesheet" href="{% static 'css/news_list.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="back">
+            <a href="{% url 'home_article' %}">←MY ARTICLE</a>
+          </div>
+            <div class="button">
+              <button><a  href="{% url 'create' %}">CREATE</a></button>
+              <button><a href="{% url 'enter' %}">ENTER</a> </button>
+             
+             </div>
+          </div>
+          <br><br>
+          <div class="topic">
+    <h1></h1></div>
+    <div class="news-container">
+        {% for article in articles %}
+            <div class="news-card">
+                {% if article.photo_url %}
+                    <img src="{{ article.photo_url }}" alt="{{ article.title }}">
+                {% endif %}
+                <div class="news-content">
+                    <h2>{{ article.title }}</h2>
+                    <p>{{ article.snippet|default:"No description available" }}</p>
+                    <small>Source: {{ article.source_name }}</small>
+                    <a href="{{ article.link }}" target="_blank">Read more →</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No news found.</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

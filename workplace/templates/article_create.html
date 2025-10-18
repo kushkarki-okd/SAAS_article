@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Article</title>
+    <link rel="stylesheet" href="{% static 'css/ckeditor_custom.css' %}">
+    <style>
+        /* --------- Global --------- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background-color: #2e2e31;
+            color: #fff;
+        }
+
+        /* --------- Menu (3 dots) --------- */
+        .menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .menu-btn {
+            background: #fff;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        .menu-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: #f9f9f9;
+            min-width: 160px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            z-index: 1;
+        }
+
+        .menu-content a,
+        .menu-content button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px;
+            background: none;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .menu-content a:hover,
+        .menu-content button:hover {
+            background: #eee;
+        }
+
+        /* --------- Cover --------- */
+        .cover-section {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .cover-preview {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #ccc;
+        }
+
+        /* --------- Title --------- */
+        .title input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 26px;
+            font-weight: bold;
+            border: none;
+            border-bottom: 2px solid white;
+            /* underline style */
+            outline: none;
+            background: transparent;
+            color: #fff;
+            /* white text for dark background */
+        }
+
+        /* --------- Editor --------- */
+        /* Make CKEditor inner container flex */
+        .cke_inner {
+            display: flex !important;
+            flex-direction: row-reverse !important;
+            /* toolbar right */
+            width: 100% !important;
+            background: #2e2e31 !important;
+        }
+
+        /* Toolbar (right sidebar) */
+        .cke_top {
+            width: 220px !important;
+            min-height: 700px !important;
+            background: #fff !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            padding: 10px !important;
+            border: none !important;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Writing area */
+        .cke_contents {
+            flex: 1 !important;
+            min-height: 700px !important;
+            background: #2e2e31 !important;
+            color: #fff !important;
+            font-size: 16px !important;
+            line-height: 1.6 !important;
+            padding: 20px !important;
+            border: none !important;
+        }
+
+        /* Remove chrome/bottom */
+        .cke_chrome {
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+        }
+
+        .cke_bottom,
+        .cke_resizer {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>{% if article %}Edit Article{% else %}Create New Article{% endif %}</h2> <!-- 👈 inserted -->
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Three-dot menu -->
+        <div class="menu">
+            <button type="button" class="menu-btn">⋮</button>
+            <div class="menu-content" id="menuContent">
+                <a href="#" onclick="document.getElementById('coverInput').click(); return false;">Add Cover Picture</a>
+                {% if article %}
+                  <a href="{% url 'publish_article' article.pk %}">Publish</a>
+                {% endif %}
+                <button type="submit" name="save_manual">Save</button>
+            </div>
+        </div>
+
+        <!-- Cover -->
+        <div class="cover-section" id="coverSection">
+            <img id="coverPreview" class="cover-preview" />
+            {{ form.cover_photo }}
+        </div>
+
+        <!-- Title -->
+        <div class="title">
+            {{ form.title }}
+        </div>
+
+        <!-- Editor -->
+        <div class="editor-container">
+            {{ form.content }}
+        </div>
+    </form>
+
+    <script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+    <script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+
+    <script>
+        // Toggle menu
+        const menuBtn = document.querySelector(".menu-btn");
+        const menuContent = document.getElementById("menuContent");
+        menuBtn.addEventListener("click", () => {
+            menuContent.style.display =
+                menuContent.style.display === "block" ? "none" : "block";
+        });
+        window.addEventListener("click", function (e) {
+            if (!menuBtn.contains(e.target) && !menuContent.contains(e.target)) {
+                menuContent.style.display = "none";
+            }
+        });
+
+        // CKEditor dark theme
+        CKEDITOR.on("instanceReady", function (ev) {
+            ev.editor.document.getBody().setStyle("background-color", "#2e2e31");
+            ev.editor.document.getBody().setStyle("color", "white");
+            ev.editor.document.getBody().setStyle("font-size", "16px");
+        });
+
+         //Auto-save every 5 seconds
+      setInterval(function () {
+            for (let instance in CKEDITOR.instances) {
+                CKEDITOR.instances[instance].updateElement();
+            }
+            let form = document.querySelector("form");
+             let formData = new FormData(form);
+            formData.delete("save_manual");
+            formData.delete("publish_manual");
+           fetch("", { method: "POST", body: formData });
+       }, 900000);
+   
+    const coverInput = document.getElementById("coverInput");
+const coverSection = document.getElementById("coverSection");
+const coverPreview = document.getElementById("coverPreview");
+
+coverInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            coverPreview.src = e.target.result;
+            coverSection.style.display = "block"; // show preview
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+</body>
+
+</html>

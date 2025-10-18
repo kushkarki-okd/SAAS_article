@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/Enter_tenant.css' %}">
+</head>
+<body>
+<div class="tenant-form">
+    <h2>Enter Tenant</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+     
+        <div class="input-container">
+        <label for="subdomain">Subdomain</label>
+        <input type="text"  name="subdomain" placeholder="Enter subdomain" required>
+       </div>
+       <div class="input-container">
+        <label for="name">Email</label>
+        <input type="email"  name="name" placeholder="Enter email" required>
+        </div>
+        <div class="next">
+        <a href="{% url 'create' %}">i haven't created yet</a>
+    </div>
+        <br>  <br>
+        <button type="submit">Enter schema</button>
+    </form>
+</div>
+</body>
+</html>
